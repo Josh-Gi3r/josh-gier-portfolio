@@ -126,9 +126,9 @@
   .rnd .card{min-width:0;overflow-wrap:anywhere}
   .rnd .card > :last-child{margin-bottom:0}
 </style>
-<style id="cv-screen-design">/* Technical CV, screen edition. Original content and print rules are retained.
-   Projects remain complete, paired documents. No internal paired rows, clamps,
-   accordions, filler content, fixed card heights or independently scrolling cards. */
+<style id="cv-screen-design">/* Technical CV, screen edition. Related projects of comparable length can
+   share a row; long projects use their own full-width, responsive sections.
+   All content remains visible, including without JavaScript. */
 @media screen {
   :root {
     --ink: #171c24;
@@ -453,6 +453,70 @@ html.jgi-lock,html.jgi-lock body{overflow:hidden}
 @media print{.jgi{display:none !important}}
 </style>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23171913'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia' font-size='40' fill='%23efd7a7'%3Ejg%3C/text%3E%3C/svg%3E">
+
+<style id="cv-content-layout">
+/* A long project owns the whole row. Its technical topics set their own
+   height, so an unrelated shorter project can never create a blank column. */
+.card.project-wide { grid-column:1 / -1; height:auto; display:block; }
+.project-wide > h3 { margin-bottom:12px; }
+.project-intro { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:start; }
+.project-intro > *, .project-summary { min-width:0; }
+.project-intro > pre { margin:0; }
+.project-summary > :first-child { margin-top:0; }
+.project-summary > :last-child { margin-bottom:0; }
+.project-topic { margin-top:20px; padding-top:16px; border-top:1px solid var(--line); }
+.project-wide .project-topic > h4 { margin:0 0 10px; color:var(--ink); }
+.topic-content, .project-principles > ul { columns:2; column-gap:24px; column-fill:balance; }
+.topic-content > p, .topic-content > .techline, .topic-content > pre,
+.topic-content > .formula, .topic-content li, .project-principles li { break-inside:avoid; }
+.topic-content > :first-child { margin-top:0; }
+.topic-content > :last-child { margin-bottom:0; }
+.topic-content > :only-child:not(ul) { column-span:all; }
+.project-principles > ul { margin:18px 0 0; }
+.project-principles li { margin:0 0 10px; }
+.project-wide > .rule:last-child { margin-top:20px; }
+@media screen {
+  .grid2, .rnd .grid2, .grid3 { align-items:start; }
+  .card { height:auto; }
+  .card.project-wide { display:block; }
+}
+@media screen and (max-width:760px) {
+  .project-intro { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .topic-content, .project-principles > ul { columns:1; }
+  .project-topic { margin-top:18px; padding-top:14px; }
+}
+@media screen and (max-width:360px) {
+  .cv-header-inner { padding:8px 12px; gap:6px; }
+  .cv-header-actions { gap:4px; }
+  .cv-header .cv-button { padding:9px 8px; font-size:11px; }
+  .cv-monogram { width:28px; height:28px; }
+}
+@media print {
+  @page { size:A4; margin:12mm; }
+  body { font-size:10pt; line-height:1.4; }
+  .page { width:auto; padding:0; margin:0; }
+  section, .experience, .card, .card.project-wide { break-inside:auto; height:auto; }
+  .grid2, .rnd .grid2, .grid3, .landing-band { display:block; }
+  .grid2 > .card, .grid3 > .card, .landing-band > .card { display:block; margin-bottom:4mm; }
+  .card,.dense { font-size:10pt; line-height:1.4; }
+  .card { padding:4mm; }
+  .project-desc { font-size:10pt; }
+  .techline,pre,.rule { font-size:8pt; font-weight:500; }
+  .hero-note strong { color:var(--ink); }
+  h2,h3,h4,.rolehead { break-after:avoid; }
+  pre,.formula,.rule,li { break-inside:avoid; }
+  .project-topic { break-inside:auto; }
+  .project-intro { display:block; }
+  .project-intro > pre { margin-top:3mm; }
+  .topic-content, .project-principles > ul { columns:auto; }
+  .hero-shell { break-inside:avoid; }
+  .card:not(.project-wide) { columns:2; column-gap:5mm; }
+  .card:not(.project-wide) > h3,
+  .card:not(.project-wide) > .project-desc,
+  .card:not(.project-wide) > .rule { column-span:all; }
+  .card:not(.project-wide) > .techline { break-inside:avoid; }
+}
+</style>
 </head>
 <body>
 <div class="jgi" id="jgi" hidden role="dialog" aria-modal="true" aria-labelledby="jgi-hello">
@@ -672,13 +736,15 @@ Memento        = episode → evidence → promote/decay/contest
 <div class="techline" style="margin-top:8px">the eval harness therefore tests memory as behaviour over time, not only retrieval relevance on one query.</div>
 <div class="rule">authority(memory_state)=event_lineage + promotion_policy + versioned_reconciliation · ANN/HNSW is a derived index, never canonical belief state.</div>
 </article>
-<article class="card hero" data-card-id="card-14" id="project-spotnook" tabindex="-1">
+<article class="card hero project-wide" data-card-id="card-14" id="project-spotnook" tabindex="-1">
+
 <h3>SPOTNOOK · AI-native property exploration + spatial decision system</h3>
-<p class="project-desc"><b>SPOTNOOK is the public spatial front door to the OPERATION-RE property intelligence system: one AI-native product that makes property search spatial, conversational and executable.</b> OPERATION-RE is the canonical evidence, identity, history and deterministic-intelligence layer underneath the same system. Natural-language intent, source evidence and agentic tools resolve into a persistent world of Singapore buildings, floors and spaces, while <b>NOOK</b> maintains the brief, selected objects, evidence, scenarios and actions across text, voice, map and 3D.</p>
+<div class="project-summary"><p class="project-desc"><b>SPOTNOOK is the public spatial front door to the OPERATION-RE property intelligence system: one AI-native product that makes property search spatial, conversational and executable.</b> OPERATION-RE is the canonical evidence, identity, history and deterministic-intelligence layer underneath the same system. Natural-language intent, source evidence and agentic tools resolve into a persistent world of Singapore buildings, floors and spaces, while <b>NOOK</b> maintains the brief, selected objects, evidence, scenarios and actions across text, voice, map and 3D.</p>
 <div class="sub">Describe → Spot → Inspect → Compare → Decide. Input modality changes; canonical property identity and decision state do not.</div>
-<div class="tagrow"><span class="tag">Postgres/PostGIS</span><span class="tag">canonical property graph</span><span class="tag">Cesium / 3D Tiles</span><span class="tag">React/TS</span><span class="tag">WebRTC</span><span class="tag">NOOK agent mesh</span><span class="tag">prediction ledger</span><span class="tag">Unreal R&amp;D</span></div>
+<div class="tagrow"><span class="tag">Postgres/PostGIS</span><span class="tag">canonical property graph</span><span class="tag">Cesium / 3D Tiles</span><span class="tag">React/TS</span><span class="tag">WebRTC</span><span class="tag">NOOK agent mesh</span><span class="tag">prediction ledger</span><span class="tag">Unreal R&amp;D</span></div></div>
+<div class="project-topic">
 <h4>Intent compiler / active search</h4>
-<pre>text | voice | map click | selected geometry | direct edit
+<div class="topic-content"><pre>text | voice | map click | selected geometry | direct edit
 → context resolver + entity extraction
 → hard / soft / open typed constraint graph
 → canonical subject resolution
@@ -693,23 +759,29 @@ Memento        = episode → evidence → promote/decay/contest
 <li><b>Active clarification:</b> NOOK asks only when the expected information gain can materially change the feasible set or ranking.</li>
 <li><b>Shared semantic context:</b> “these three”, “same landlord”, “this floor”, a voice command, a map selection and a comparison edit point at the same canonical subjects/scenario.</li>
 <li><b>Specialist-agent mesh:</b> coordinator + geometry/fit + market/history + finance + commute + evidence + decision-brief specialists; capabilities are tool-scoped and outputs mutate typed application state, not chat-only memory.</li>
-</ul>
+</ul></div>
+</div>
+<div class="project-topic">
 <h4>OPERATION-RE intelligence layer / canonical evidence graph</h4>
-<div class="techline">Place → Parcel → Development → Building/Tower → Floor → Space. Listings, availability episodes, occupiers, leases, transactions, geometry assets, source observations and predictions are separate temporal objects. One provider observation is evidence; identity is resolved across sources before state attaches to the world.</div>
+<div class="topic-content"><div class="techline">Place → Parcel → Development → Building/Tower → Floor → Space. Listings, availability episodes, occupiers, leases, transactions, geometry assets, source observations and predictions are separate temporal objects. One provider observation is evidence; identity is resolved across sources before state attaches to the world.</div>
 <pre>source observation → raw snapshot → normalized observation
 → identity / relationship resolution → assertion + provenance
 → canonical property graph → temporal events / market state
-→ deterministic analytics → agent/tool/UI projection</pre>
+→ deterministic analytics → agent/tool/UI projection</pre></div>
+</div>
+<div class="project-topic">
 <h4>Spatial kernel / renderer</h4>
-<pre>source CRS → canonical geographic frame → building-local ENU
+<div class="topic-content"><pre>source CRS → canonical geographic frame → building-local ENU
 → floor-local XY / unit polygon
 → PostGIS GiST/R-tree + spatial joins
 → mesh / glTF-GLB / 3D Tiles hierarchy
 → frustum + screen-space-error selection
 → GPU tile cache / picking / camera state</pre>
-<div class="techline">MultiPolygon parts/holes · geometry versioning · ST_Contains/ST_Intersects/ST_DWithin-class queries · shared physical scale · floor slicing · adjacency · building hit targets · ray/frustum logic · solar/shadow inputs only when geometry capability allows it.</div>
+<div class="techline">MultiPolygon parts/holes · geometry versioning · ST_Contains/ST_Intersects/ST_DWithin-class queries · shared physical scale · floor slicing · adjacency · building hit targets · ray/frustum logic · solar/shadow inputs only when geometry capability allows it.</div></div>
+</div>
+<div class="project-topic">
 <h4>God's-eye / digital-twin R&amp;D</h4>
-<pre>OSM / Overture / URA / OneMap
+<div class="topic-content"><pre>OSM / Overture / URA / OneMap
 + rights-cleared CAD / IFC / GLB / floorplans
 + imagery / photos / future licensed capture
 → identity reconciliation + CRS / datum normalization
@@ -717,18 +789,22 @@ Memento        = episode → evidence → promote/decay/contest
 → footprint / parts / massing / floorplate
 → SfM / photogrammetry / NeRF / 3DGS candidates
 → LOD / 3D Tiles / Cesium streamed Singapore
-→ Unreal-class scene / ECS / navmesh / embodied-agent path</pre>
+→ Unreal-class scene / ECS / navmesh / embodied-agent path</pre></div>
+</div>
+<div class="project-topic">
 <h4>Typed brief / dependency graph</h4>
-<pre>Constraint {
+<div class="topic-content"><pre>Constraint {
   subject_id?; predicate; op; value; unit;
   priority: HARD | SOFT | OPEN;
   confidence; provenance; status;
   depends_on[]; invalidates[];
 }
 Brief = DAG&lt;Constraint, Scenario, Evidence&gt;</pre>
-<div class="techline">an edit is not “new chat”: mutate one node, walk invalidation edges, recompute only affected candidate features/ranks/visuals, retain unaffected evidence and preserve the originating camera/selection/scenario.</div>
+<div class="techline">an edit is not “new chat”: mutate one node, walk invalidation edges, recompute only affected candidate features/ranks/visuals, retain unaffected evidence and preserve the originating camera/selection/scenario.</div></div>
+</div>
+<div class="project-topic">
 <h4>Query execution / cache topology</h4>
-<pre>brief hash + scenario version
+<div class="topic-content"><pre>brief hash + scenario version
 → canonical candidate IDs
 → PostGIS spatial filters / joins
 → temporal market snapshot
@@ -740,12 +816,16 @@ Brief = DAG&lt;Constraint, Scenario, Evidence&gt;</pre>
 <li><b>Incremental recompute:</b> moving a budget threshold should not rerun geometry conversion or rebuild the world; changing a floor/unit invalidates fit/adjacency/cost descendants but not unrelated market history.</li>
 <li><b>Temporal engine:</b> availability episode, asking update, occupier/lease event, transaction and source observation keep effective time + observed time + provenance; “current” is a projection over versioned facts, not a mutable row.</li>
 <li><b>Prediction ledger:</b> every learned estimate stores feature/version/method/time alongside later actual outcome so calibration, drift and cohort error can be measured by district/building/size band rather than only globally.</li>
-</ul>
+</ul></div>
+</div>
+<div class="project-topic">
 <h4>Scene graph / agent embodiment</h4>
-<div class="techline">entity = canonical property subject · components = transform/geometry/floor/space/evidence/availability/selection/analysis · systems = render/picking/LOD/navigation/sun/fit/annotation. NOOK references entity IDs and capabilities, so “this building” or a voice interruption resolves to the same scene object the renderer and evidence graph use.</div>
-<div class="formula">camera_state + selected_entity + scenario_version + time_cursor = spatial_context</div>
+<div class="topic-content"><div class="techline">entity = canonical property subject · components = transform/geometry/floor/space/evidence/availability/selection/analysis · systems = render/picking/LOD/navigation/sun/fit/annotation. NOOK references entity IDs and capabilities, so “this building” or a voice interruption resolves to the same scene object the renderer and evidence graph use.</div>
+<div class="formula">camera_state + selected_entity + scenario_version + time_cursor = spatial_context</div></div>
+</div>
+<div class="project-topic">
 <h4>NOOK planner / tool contract</h4>
-<pre>Intent {utterance, selection, scenario, time_cursor}
+<div class="topic-content"><pre>Intent {utterance, selection, scenario, time_cursor}
 → resolve references to canonical subject_ids
 → planner emits PlanStep[]
    {tool, subjects, preconditions, cost, reversible, output_schema}
@@ -758,52 +838,67 @@ Brief = DAG&lt;Constraint, Scenario, Evidence&gt;</pre>
 <li><b>Model boundary:</b> LLMs parse intent, choose/sequence tools and explain trade-offs; PostGIS, route engines, financial calculators, geometry kernels and evidence stores own numerical/physical truth.</li>
 <li><b>Reversible planning:</b> inspect/filter/compare actions are cheap and replayable; enquiry, save/share or external mutation is capability-gated with explicit preconditions and receipts.</li>
 <li><b>Context compaction:</b> NOOK persists canonical IDs, constraints, scenario version, pinned evidence and unresolved checks; prose history can compact without losing the decision state needed to resume.</li>
-</ul>
+</ul></div>
+</div>
+<div class="project-topic">
 <h4>Spatial relation graph / physical computation</h4>
-<div class="techline">unit adjacency · floor-above/below · same-stack · same-landlord · walkable entrance/MRT graph · frontage/orientation · floor/core/column obstacles become typed relations over the canonical subject graph. Fit and navigation can therefore be computed from geometry/topology instead of inferred from listing prose.</div>
+<div class="topic-content"><div class="techline">unit adjacency · floor-above/below · same-stack · same-landlord · walkable entrance/MRT graph · frontage/orientation · floor/core/column obstacles become typed relations over the canonical subject graph. Fit and navigation can therefore be computed from geometry/topology instead of inferred from listing prose.</div>
 <div class="formula">fit(space,brief)=usable_polygon − core − circulation − exclusions → seat/room/adjacency constraints</div>
-<div class="techline">external sun/view work, when inputs qualify, becomes geometry math: solar vector(time,lat,lon) + facade/opening orientation + obstruction mesh + ray/frustum/occlusion. Capability gates distinguish approximate massing from measured floor/opening geometry so a photoreal scene never masquerades as measurement.</div>
+<div class="techline">external sun/view work, when inputs qualify, becomes geometry math: solar vector(time,lat,lon) + facade/opening orientation + obstruction mesh + ray/frustum/occlusion. Capability gates distinguish approximate massing from measured floor/opening geometry so a photoreal scene never masquerades as measurement.</div></div>
+</div>
+<div class="project-topic">
 <h4>Decision vector / sensitivity engine</h4>
-<pre>x = [occupancy_cost, cash_required, commute_p50/p95,
+<div class="topic-content"><pre>x = [occupancy_cost, cash_required, commute_p50/p95,
      fit_score, growth_headroom, move_risk, market_pressure,
      landlord/history signals, evidence_confidence]
 feasible(x) = all HARD constraints
 frontier = non_dominated(feasible_set)
 scenario Δ = rank(vN+1) − rank(vN)</pre>
-<div class="techline">recommendation stability is measured, not asserted: perturb rent, fit-out, attendance, headcount, weighting or move date and record which candidates stay on the Pareto frontier. Explanations cite the feature/evidence deltas that moved an option.</div>
+<div class="techline">recommendation stability is measured, not asserted: perturb rent, fit-out, attendance, headcount, weighting or move date and record which candidates stay on the Pareto frontier. Explanations cite the feature/evidence deltas that moved an option.</div></div>
+</div>
+<div class="project-topic">
 <h4>Prediction / decision science</h4>
-<div class="techline">hard constraints define feasibility; preferences rank inside the feasible set; sensitivity/Pareto checks expose unstable recommendations. Market models can score asking-vs-achieved, availability pressure, expiry risk, time-on-market and likely-clearing bands; every prediction is versioned against later actual outcomes for calibration/drift.</div>
+<div class="topic-content"><div class="techline">hard constraints define feasibility; preferences rank inside the feasible set; sensitivity/Pareto checks expose unstable recommendations. Market models can score asking-vs-achieved, availability pressure, expiry risk, time-on-market and likely-clearing bands; every prediction is versioned against later actual outcomes for calibration/drift.</div></div>
+</div>
+<div class="project-topic">
 <h4>Realtime / compute / cost</h4>
-<div class="techline">CPU/server: intent graph + PostGIS + finance/route/scenario math · client GPU: Cesium/WebGL scene, LOD, picking, camera · offline/batch: geometry conversion, tiles, embeddings, historical aggregates · frontier LLM: ambiguity, planning and explanation only · WebRTC/VAD/barge-in dispatch into the same state graph.</div>
+<div class="topic-content"><div class="techline">CPU/server: intent graph + PostGIS + finance/route/scenario math · client GPU: Cesium/WebGL scene, LOD, picking, camera · offline/batch: geometry conversion, tiles, embeddings, historical aggregates · frontier LLM: ambiguity, planning and explanation only · WebRTC/VAD/barge-in dispatch into the same state graph.</div>
 <ul class="tight">
 <li><b>Render SLOs:</b> time-to-first-useful-world · p95 action/camera latency · tile-cache hit · GPU memory · draw calls · long-task budget · geometry-upgrade success.</li>
 <li><b>Decision evals:</b> constraint-preservation · entity-resolution accuracy · provenance coverage · ranking stability under perturbation · geometry-capability coverage · tool success · cost/decision session.</li>
-</ul>
+</ul></div>
+</div>
+<div class="project-topic">
 <h4>World-cache / invalidation economics</h4>
-<div class="techline">immutable geometry/source artifacts cache by content/version; property packets cache by canonical subject + evidence revision; scenario outputs cache by brief/scenario hash. A changed asking term invalidates cost/rank descendants, not the 3D mesh; a geometry revision invalidates spatial analyses, not historical transaction evidence.</div>
+<div class="topic-content"><div class="techline">immutable geometry/source artifacts cache by content/version; property packets cache by canonical subject + evidence revision; scenario outputs cache by brief/scenario hash. A changed asking term invalidates cost/rank descendants, not the 3D mesh; a geometry revision invalidates spatial analyses, not historical transaction evidence.</div>
 <ul class="tight"><li><b>Compute placement:</b> expensive reconstruction/tiling runs offline once and streams many times; per-session work stays incremental so richer worlds do not imply frontier-model or GPU recomputation on every question.</li><li><b>Failure semantics:</b> if a renderer/provider/agent fails, canonical selection, brief and evidence state survive; the product can fall back in representation without losing the decision graph.</li></ul>
 <div class="techline" style="margin-top:8px">state restoration key = {brief_id, scenario_version, selected_subject_ids, camera, lens, time_cursor}; deep links and reloads can resume the same analytical object instead of reconstructing context from prose.</div>
-<div class="techline" style="margin-top:8px">cache eviction follows evidence/version invalidation before LRU so stale property truth never survives merely because it is hot.</div>
+<div class="techline" style="margin-top:8px">cache eviction follows evidence/version invalidation before LRU so stale property truth never survives merely because it is hot.</div></div>
+</div>
 <div class="rule">canonical(subject_id) &gt; provider/listing IDs · analysis = inputs + method/version + capability + provenance · NOOK can interpret and plan, but cannot manufacture geometry, rent, route or evidence state.</div>
 </article>
-<article class="card hero" data-card-id="card-atlas" id="project-atlas" tabindex="-1">
+<article class="card hero project-wide" data-card-id="card-atlas" id="project-atlas" tabindex="-1">
+
 <h3>ATLAS · deterministic workplace transformation system</h3>
-<p class="project-desc"><b>ATLAS turns a structured workplace brief into a typed, reproducible space programme and carries that decision through scenario, spatial and delivery workbenches.</b> The calculation kernel is deterministic: archetype, headcount, office days, collaboration and persona inputs produce room programmes, seat counts, sharing posture, area and confidence with the policy snapshot and version hash embedded in the result.</p>
+<div class="project-intro"><div class="project-summary"><p class="project-desc"><b>ATLAS turns a structured workplace brief into a typed, reproducible space programme and carries that decision through scenario, spatial and delivery workbenches.</b> The calculation kernel is deterministic: archetype, headcount, office days, collaboration and persona inputs produce room programmes, seat counts, sharing posture, area and confidence with the policy snapshot and version hash embedded in the result.</p>
 <div class="tagrow"><span class="tag">Python / FastAPI</span><span class="tag">Pydantic</span><span class="tag">React / TypeScript</span><span class="tag">deterministic engine</span><span class="tag">provenance</span><span class="tag">2D / 3D</span></div>
+</div>
 <pre>structured brief
 → signed policy tables / archetype + persona rules
 → deterministic demand + capacity engine
 → typed SpaceProgram + confidence + version hash
 → zoning / occupancy / heatmap / scenario layer
 → 2D spatial workbench + 3D review
-→ approval / write-back / reconciliation</pre>
-<ul class="tight"><li><b>No LLM in the math path:</b> core calculations are pure Python over finite typed inputs; the browser advisor is a separate grounded surface.</li><li><b>Reproducibility:</b> committed outputs carry the exact policy constants and version hash used to produce them, preventing silent re-render under changed assumptions.</li><li><b>Transformation stack:</b> demand model, scenario engine, bitemporal provenance, cohort benchmarking, reversible write-back, connectors and a versioned furniture/kit-of-parts catalogue.</li><li><b>Spatial handoff:</b> workplace programme, building/location context, floor plan, test-fit and 3D review are designed to share one revisioned decision state rather than diverging copies.</li></ul>
+→ approval / write-back / reconciliation</pre></div>
+<div class="project-principles"><ul class="tight"><li><b>No LLM in the math path:</b> core calculations are pure Python over finite typed inputs; the browser advisor is a separate grounded surface.</li><li><b>Reproducibility:</b> committed outputs carry the exact policy constants and version hash used to produce them, preventing silent re-render under changed assumptions.</li><li><b>Transformation stack:</b> demand model, scenario engine, bitemporal provenance, cohort benchmarking, reversible write-back, connectors and a versioned furniture/kit-of-parts catalogue.</li><li><b>Spatial handoff:</b> workplace programme, building/location context, floor plan, test-fit and 3D review are designed to share one revisioned decision state rather than diverging copies.</li></ul></div>
 <div class="rule">space_decision = typed_brief + versioned_policy + deterministic_program + spatial_revision + evidence · AI may explain or assist, but does not own authoritative arithmetic.</div>
 </article>
-<article class="card hero" data-card-id="card-15" id="project-blueballs" tabindex="-1">
+<article class="card hero project-wide" data-card-id="card-15" id="project-blueballs" tabindex="-1">
+
 <h3>BLUEBALLS · virtualised JIT liquidity + open financial OS</h3>
-<p class="project-desc"><b>Blueballs is an open-source banking and FX operating system for institutions that want to own the financial control plane.</b> Banking APIs, exact accounting, policy, pricing, provider orchestration, multi-source liquidity, reservations and settlement live behind one developer surface. The unusual layer is a <b>just-in-time virtual market</b>: heterogeneous balance sheets remain independent until executable capacity is policy-authorised and reserved.</p>
+<div class="project-intro"><div class="project-summary"><p class="project-desc"><b>Blueballs is an open-source banking and FX operating system for institutions that want to own the financial control plane.</b> Banking APIs, exact accounting, policy, pricing, provider orchestration, multi-source liquidity, reservations and settlement live behind one developer surface. The unusual layer is a <b>just-in-time virtual market</b>: heterogeneous balance sheets remain independent until executable capacity is policy-authorised and reserved.</p>
 <div class="tagrow"><span class="tag">181 banking ops</span><span class="tag">12-package monorepo</span><span class="tag">BigInt route math</span><span class="tag">JIT reservations</span><span class="tag">Durable Objects</span><span class="tag">Solidity / Foundry</span><span class="tag">OpenAPI</span></div>
+</div>
 <pre>PRIVATE_MARKET ┐
 ISSUER         │
 INSTITUTIONAL_LP├→ policy-authorised slices
@@ -813,20 +908,25 @@ BANK_PRINCIPAL ┘
                  ↓
 BigInt rational price ordering → exact-output split
 → reservePlan(routeId) → reservationHandle[]
-→ firm executable route → execute → finality / reconciliation</pre>
+→ firm executable route → execute → finality / reconciliation</pre></div>
+<div class="project-topic">
 <h4>Implemented route planner</h4>
-<div class="techline">validateSlice() enforces source type, asset pair, policyAuthorizationId, positive BigInt capacity/price terms and expiry. comparePrice() cross-multiplies integer rationals, avoiding floating-point FX ordering error. Eligible slices sort O(n log n); exact-output allocation is O(n).</div>
+<div class="topic-content"><div class="techline">validateSlice() enforces source type, asset pair, policyAuthorizationId, positive BigInt capacity/price terms and expiry. comparePrice() cross-multiplies integer rationals, avoiding floating-point FX ordering error. Eligible slices sort O(n log n); exact-output allocation is O(n).</div>
 <ul class="tight">
 <li><b>Virtual liquidity:</b> private orders, issuers, institutional LPs, neobanks, treasury and principal inventory become one policy-normalised executable surface without pretending the underlying capital is one pool.</li>
 <li><b>Firmness is a state transition:</b> route construction is provisional; a firm route exists only after every selected leg returns a reservation handle.</li>
 <li><b>Compensating rollback:</b> a later reservation failure releases already-reserved legs in reverse order; release failures are retained as structured recovery evidence.</li>
 <li><b>Finality:</b> command commit, provider submission, provider acceptance, chain/fiat settlement and reconciliation are separate states with stable idempotency identity.</li>
-</ul>
+</ul></div>
+</div>
+<div class="project-topic">
 <h4>Routing R&amp;D / next optimizer</h4>
-<div class="formula">min Σpᵢxᵢ + λ·fragmentation + μ·settlementRisk + ν·reserveTime   s.t. Σxᵢ=D, 0≤xᵢ≤capacityᵢ</div>
-<div class="techline">shadow scoring can add source reliability, historical fill probability, settlement latency and expected reconciliation cost before any learned policy receives authority over live capacity reservation.</div>
+<div class="topic-content"><div class="formula">min Σpᵢxᵢ + λ·fragmentation + μ·settlementRisk + ν·reserveTime   s.t. Σxᵢ=D, 0≤xᵢ≤capacityᵢ</div>
+<div class="techline">shadow scoring can add source reliability, historical fill probability, settlement latency and expected reconciliation cost before any learned policy receives authority over live capacity reservation.</div></div>
+</div>
+<div class="project-topic">
 <h4>Distributed runtime / release proof</h4>
-<pre>API command → tenant principal / auth → domain transition
+<div class="topic-content"><pre>API command → tenant principal / auth → domain transition
 → ledger + event/outbox → provider intent → adapter/side effect
 → evidence / finality / reconciliation → projection / webhook</pre>
 <div class="techline">Node/SQLite ↔ Cloudflare Workers/Durable Objects · provider-neutral adapters · OpenAPI/SDK contracts · Solidity AtomicRouter · Foundry fuzz/invariants · restart/eviction · migrations/recovery · load/chaos · SBOM · dependency/container scanning · source-SHA parity.</div>
@@ -836,9 +936,11 @@ BigInt rational price ordering → exact-output split
 <li><b>Race objective:</b> minimise snapshot→completed-reservation time; measure stale-slice rejection, reservation conflict, quote→firm latency and released-capacity recovery.</li>
 <li><b>Failure containment:</b> one provider/source failure shrinks the eligible set or fails the route; it must not silently downgrade a firm quote or corrupt unrelated balances.</li>
 </ul>
-<div class="techline">metrics: quote p50/p95 · eligible-source fanout · fill ratio · route fragmentation · price improvement · reservation latency · locked-capital ms · compensating-release failure · reconciliation age · $/successful settlement.</div>
+<div class="techline">metrics: quote p50/p95 · eligible-source fanout · fill ratio · route fragmentation · price improvement · reservation latency · locked-capital ms · compensating-release failure · reconciliation age · $/successful settlement.</div></div>
+</div>
+<div class="project-topic">
 <h4>Financial command kernel</h4>
-<pre>request → authenticated tenant/human principal
+<div class="topic-content"><pre>request → authenticated tenant/human principal
 → lifecycle + contract preflight
 → domain transition
 → exact ledger postings (integer minor/atomic units)
@@ -849,27 +951,35 @@ external provider work starts only from durable intent</pre>
 <ul class="tight">
 <li><b>Accounting invariants:</b> every transaction balances exactly; balances derive from postings; customer accounts cannot cross below zero at the posting layer; decimal API values are parsed into integer authoritative units before arithmetic.</li>
 <li><b>Exactly-once financial effect over retrying infrastructure:</b> idempotency identity survives HTTP retries, worker restarts and provider ambiguity; reconciliation closes the gap between transport evidence and business finality.</li>
-</ul>
+</ul></div>
+</div>
+<div class="project-topic">
 <h4>Money primitives / programmable institution</h4>
-<div class="techline">reserve-backed instruments · settlement receipts · coverage accounting · custody/wallet/account primitives · cards/payments · approvals · treasury/principal capacity · stablecoin FX · optional AtomicRouter settlement all share the same ledger/policy/finality contracts.</div>
+<div class="topic-content"><div class="techline">reserve-backed instruments · settlement receipts · coverage accounting · custody/wallet/account primitives · cards/payments · approvals · treasury/principal capacity · stablecoin FX · optional AtomicRouter settlement all share the same ledger/policy/finality contracts.</div>
 <ul class="tight">
 <li><b>Coverage model:</b> issued liabilities, backing reserves and settlement receipts can be reconciled as typed positions rather than product-specific counters; new monetary products reuse the accounting kernel instead of inventing a parallel truth system.</li>
 <li><b>Atomic token path:</b> signed taker intent + maker liquidity + cancellation + segregated vault accounting + atomic token settlement sit inside the onchain transaction; fiat/provider edges retain independent evidence/finality state.</li>
-</ul>
+</ul></div>
+</div>
+<div class="project-topic">
 <h4>Provider conformance / product compiler</h4>
-<div class="techline">brief {markets,currencies,capabilities,rails} → explicit requirements graph → provider capability/market/rail evidence → explainable match → isolated sandbox → implementation contract. Provider adapters keep bank/card/KYC/custody/liquidity behavior behind conformance boundaries, so a market-specific provider swap does not rewrite ledger or lifecycle semantics.</div>
-<div class="techline" style="margin-top:8px">AI may propose architecture/configuration; credentials, quotas, approvals, kill switches and protected financial commands remain deterministic authority. Release proof binds lifecycle, FX, Worker eviction/restart, migrations, chaos, Foundry invariants, SBOM and container scans to the exact source tree.</div>
+<div class="topic-content"><div class="techline">brief {markets,currencies,capabilities,rails} → explicit requirements graph → provider capability/market/rail evidence → explainable match → isolated sandbox → implementation contract. Provider adapters keep bank/card/KYC/custody/liquidity behavior behind conformance boundaries, so a market-specific provider swap does not rewrite ledger or lifecycle semantics.</div>
+<div class="techline" style="margin-top:8px">AI may propose architecture/configuration; credentials, quotas, approvals, kill switches and protected financial commands remain deterministic authority. Release proof binds lifecycle, FX, Worker eviction/restart, migrations, chaos, Foundry invariants, SBOM and container scans to the exact source tree.</div></div>
+</div>
+<div class="project-topic">
 <h4>Reservation / contention semantics</h4>
-<pre>market snapshot vN → eligible slices
+<div class="topic-content"><pre>market snapshot vN → eligible slices
 → deterministic exact-output plan
 → reserve legs in plan order
 → conflict/stale slice? fail + compensate prior handles
 → all handles live? quote becomes FIRM
 → execution consumes reserved capacity
 → unused/failed capacity releases with evidence</pre>
-<div class="techline">price math remains integer/rational end-to-end; ceilDiv() prevents underfunding exact-output legs. Reservation is the synchronization boundary between embarrassingly parallel discovery and scarce executable capacity, so read fanout can scale aggressively while contention stays explicit.</div>
+<div class="techline">price math remains integer/rational end-to-end; ceilDiv() prevents underfunding exact-output legs. Reservation is the synchronization boundary between embarrassingly parallel discovery and scarce executable capacity, so read fanout can scale aggressively while contention stays explicit.</div></div>
+</div>
+<div class="project-topic">
 <h4>Settlement / reconciliation automaton</h4>
-<pre>PROPOSED → RESERVED → SIGNED → SUBMITTED
+<div class="topic-content"><pre>PROPOSED → RESERVED → SIGNED → SUBMITTED
 → PROVIDER_ACCEPTED | ONCHAIN_PENDING | FIAT_PENDING
 → PARTIAL | SETTLED
 → RECONCILE {missing_receipt, amount_mismatch, timeout, duplicate}
@@ -878,14 +988,20 @@ external provider work starts only from durable intent</pre>
 <li><b>Evidence before belief:</b> HTTP 200, tx broadcast or provider acknowledgement are transport states; canonical money state changes only when the required settlement/coverage evidence closes the lifecycle.</li>
 <li><b>Recovery:</b> restart/eviction reloads durable command, reservation/provider intent, idempotency key and last accepted evidence; workers resume reconciliation rather than resubmitting blind.</li>
 <li><b>Operational SLOs:</b> reservation conflict rate · stale-quote rejection · provider acceptance latency · settlement tail p95/p99 · reconciliation age · orphaned reservation count · ledger/evidence divergence = 0.</li>
-</ul>
+</ul></div>
+</div>
+<div class="project-topic">
 <h4>Scale-out / consistency model</h4>
-<div class="techline">partition authoritative writes by tenant/account/market shard · serialize ledger-critical transitions · transactional outbox for provider/webhook work · replayable read projections for balances/market views/analytics · bounded queues + circuit breakers per external source · PITR/migration proof before shard movement.</div>
-<div class="techline" style="margin-top:8px">the trusted core therefore stays small: exact accounting, policy, authority, reservation/finality and evidence. Product UI, provider selection, analytics, read models and generated blueprints can scale or change independently around those invariants.</div>
+<div class="topic-content"><div class="techline">partition authoritative writes by tenant/account/market shard · serialize ledger-critical transitions · transactional outbox for provider/webhook work · replayable read projections for balances/market views/analytics · bounded queues + circuit breakers per external source · PITR/migration proof before shard movement.</div>
+<div class="techline" style="margin-top:8px">the trusted core therefore stays small: exact accounting, policy, authority, reservation/finality and evidence. Product UI, provider selection, analytics, read models and generated blueprints can scale or change independently around those invariants.</div></div>
+</div>
+<div class="project-topic">
 <h4>Monetary coverage engine</h4>
-<div class="techline">instrument liability → reserve asset position → coverage ratio / eligibility policy → mint/burn or transfer lifecycle → settlement receipt → reconciliation. The same typed coverage state can support reserve-backed money products without hiding reserve sufficiency inside an issuer-specific API.</div>
+<div class="topic-content"><div class="techline">instrument liability → reserve asset position → coverage ratio / eligibility policy → mint/burn or transfer lifecycle → settlement receipt → reconciliation. The same typed coverage state can support reserve-backed money products without hiding reserve sufficiency inside an issuer-specific API.</div></div>
+</div>
+<div class="project-topic">
 <h4>Provider orchestration / durable side effects</h4>
-<pre>domain command committed
+<div class="topic-content"><pre>domain command committed
 → provider_job PENDING {idempotency_key, encrypted_payload}
 → SUBMITTING → SUBMITTED(provider_ref)
 → ACCEPTED | PENDING_FINALITY | FAILED_RETRYABLE
@@ -896,13 +1012,18 @@ external provider work starts only from durable intent</pre>
 <li><b>Retry discipline:</b> stable provider/idempotency identity distinguishes safe replay from a new money movement; retry policy is specific to lifecycle state rather than generic exponential backoff around an opaque request.</li>
 <li><b>Provider ambiguity:</b> timeout after submission is not “failed”; the job moves to evidence/reconciliation until remote state proves whether value moved.</li>
 <li><b>Adapter conformance:</b> providers implement the same lifecycle/evidence contract even when upstream APIs expose different status vocabularies, webhook models or settlement rails.</li>
-</ul>
+</ul></div>
+</div>
+<div class="project-topic">
 <h4>IAM / attribution contract</h4>
-<div class="techline">tenant principal → machine credential / human session → scope + resource authority → optional human approval → signed attribution bound to credential + method + path + query + body → audit correlation. A machine can operate only inside delegated capability; approval identity is preserved through async provider work.</div>
-<div class="formula">authority(command)=tenant ∩ credential_scope ∩ resource_policy ∩ lifecycle_precondition ∩ approval</div>
+<div class="topic-content"><div class="techline">tenant principal → machine credential / human session → scope + resource authority → optional human approval → signed attribution bound to credential + method + path + query + body → audit correlation. A machine can operate only inside delegated capability; approval identity is preserved through async provider work.</div>
+<div class="formula">authority(command)=tenant ∩ credential_scope ∩ resource_policy ∩ lifecycle_precondition ∩ approval</div></div>
+</div>
+<div class="project-topic">
 <h4>Treasury / capacity risk</h4>
-<div class="techline">available liquidity is not merely balance: executable capacity is balance × policy × tenor/expiry × venue/provider availability × settlement path × concentration limits. Reservations therefore consume risk-adjusted capacity, not just quoted notional.</div>
-<ul class="tight"><li><b>Exposure controls:</b> source/asset/counterparty ceilings, minimum residual inventory and route concentration can reject a mathematically cheap route before execution.</li><li><b>Rebalancing signal:</b> reserved/settled flows update treasury exposure and can trigger replenish/rebalance jobs without coupling the trading request to one hard-coded venue.</li></ul>
+<div class="topic-content"><div class="techline">available liquidity is not merely balance: executable capacity is balance × policy × tenor/expiry × venue/provider availability × settlement path × concentration limits. Reservations therefore consume risk-adjusted capacity, not just quoted notional.</div>
+<ul class="tight"><li><b>Exposure controls:</b> source/asset/counterparty ceilings, minimum residual inventory and route concentration can reject a mathematically cheap route before execution.</li><li><b>Rebalancing signal:</b> reserved/settled flows update treasury exposure and can trigger replenish/rebalance jobs without coupling the trading request to one hard-coded venue.</li></ul></div>
+</div>
 <div class="rule">firm(route):=∀legᵢ[policyᵢ=authorized ∧ reservationHandleᵢ≠∅ ∧ expiryᵢ&gt;now] · transport success and business finality remain separate states.</div>
 </article>
 </div>
@@ -1357,70 +1478,6 @@ sustained utilisation → self-host / colo / owned</pre><div class="formula">TCO
   updateLocation();
 })();
 
-/* Optical row balancing. Content and type size never change. At desktop sizes,
-   distribute only small residual height differences through existing block
-   spacing, at no more than 4 CSS px per boundary. Never create a large spacer,
-   fixed-height panel, clipped text or reordered column. Single columns are not
-   balanced. Native equal-height grid is the readable no-JS fallback. */
-(() => {
-  const groups = [...document.querySelectorAll('.grid2,.grid3,.landing-band')];
-  const original = new Map();
-  let timer;
-  const reset = () => {
-    for (const [element,value] of original) {
-      if (value) element.style.marginBottom = value;
-      else element.style.removeProperty('margin-bottom');
-    }
-    original.clear();
-    document.querySelectorAll('[data-rhythm-extra]').forEach(card => card.removeAttribute('data-rhythm-extra'));
-  };
-  const balance = () => {
-    reset();
-    if (matchMedia('print').matches) return;
-    const updates = [];
-    for (const group of groups) {
-      const cards = [...group.children].filter(card => card.classList.contains('card'));
-      const rows = [];
-      for (const card of cards) {
-        const y = card.getBoundingClientRect().top;
-        let row = rows.find(row => Math.abs(row.y-y)<1);
-        if (!row) { row={y,cards:[]}; rows.push(row); }
-        row.cards.push(card);
-      }
-      for (const row of rows) {
-        if (row.cards.length < 2) continue;
-        for (const card of row.cards) {
-          const children = [...card.children];
-          const last = children.at(-1);
-          if (!last) continue;
-          const style = getComputedStyle(card);
-          const gap = card.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom
-            - parseFloat(style.paddingBottom) - parseFloat(style.borderBottomWidth)
-            - parseFloat(getComputedStyle(last).marginBottom);
-          const candidates = [...children.slice(0,-1).filter(element => element.tagName !== 'H3'), ...card.querySelectorAll('ul > li')];
-          if (gap <= 6 || !candidates.length) continue;
-          const extra = Math.min(4, (gap-4)/candidates.length);
-          updates.push({card,extra,candidates:candidates.map(element=>({element,
-            original:element.style.marginBottom,base:parseFloat(getComputedStyle(element).marginBottom)}))});
-        }
-      }
-    }
-    for (const {card,extra,candidates} of updates) {
-      card.dataset.rhythmExtra = extra.toFixed(3);
-      for (const {element,original:old,base} of candidates) {
-        original.set(element,old);
-        element.style.marginBottom = `${base+extra}px`;
-      }
-    }
-    document.documentElement.dataset.layoutReady = 'true';
-    window.dispatchEvent(new Event('cv-layout-ready'));
-  };
-  window.addEventListener('resize', () => { clearTimeout(timer); timer=setTimeout(balance,100); });
-  matchMedia('print').addEventListener('change', event => { if (event.matches) reset(); else balance(); });
-  window.addEventListener('beforeprint',reset);
-  window.addEventListener('afterprint',balance);
-  document.fonts.ready.then(balance);
-})();
 </script><script>
 (() => {
   const root = document.getElementById('jgi');
