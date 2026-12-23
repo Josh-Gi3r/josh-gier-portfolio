@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BD1 · Christmas 2026</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#092f33">
+<meta property="og:title" content="Merry Christmas, Brian.">
+<meta property="og:description" content="Something for the board in the box.">
+<meta property="og:image" content="https://josh-gier.com/bd1/cover.jpg">
+<meta property="og:url" content="https://josh-gier.com/bd1/">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;src:url(fraunces.woff2);font-display:swap}
+@font-face{font-family:Fraunces;font-style:italic;src:url(fraunces-i.woff2);font-display:swap}
+@font-face{font-family:DM;src:url(dm.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(dm-bold.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;color:#123d3c;font:1rem/1.5 DM,system-ui,sans-serif;background:radial-gradient(#ffd98570 1px,transparent 1.3px) 0 0/83px 111px,radial-gradient(#fff9eb35 1px,transparent 1.4px) 17px 37px/137px 91px #092f33}
+main{width:min(94%,1030px);margin:4vh auto;display:grid;grid-template-columns:1fr 1fr;background:#fff9eb;border-radius:24px;overflow:hidden;box-shadow:0 22px 65px #001c2166}
+main>*{min-width:0}
+header{display:flex;flex-direction:column;align-items:center;border-right:1px dashed #cdbf9f}
+header img{display:block;width:100%;height:auto}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+h2{font:400 clamp(1.8rem,4vw,2.6rem)/1.12 Fraunces,Georgia,serif;margin:0 0 12px}
+h3{font:400 1.35rem/1.2 Fraunces,Georgia,serif;margin:30px 0 8px}
+section{padding:clamp(26px,4vw,48px);align-self:center}
+p{margin:0 0 14px}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:#ffd3b9}
+button{border:0;background:none}
+a:focus-visible,button:focus-visible{outline:3px solid #d46924;outline-offset:3px}
+.play,.get{display:flex;justify-content:center;align-items:center;gap:12px;min-height:52px;border-radius:40px;padding:12px 24px;color:#fff;font-weight:700;text-align:center}
+.play{background:#b13540;margin:6px 0 18px}
+.play::before{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.get{background:#113d3c;margin-top:18px}
+.play:hover,.get:hover{filter:brightness(1.2)}
+.sign{font:italic 1.3rem Fraunces,Georgia,serif;color:#aa313e;margin:auto 0 26px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:12px 0;border-bottom:1px solid #ddd4bb;font-size:1.06rem}
+.row:hover span{text-decoration:underline;text-underline-offset:4px}
+.row small{white-space:nowrap;font-size:.86rem;color:#9b3234}
+dialog{padding:0;border:0;border-radius:15px;max-width:94vw;max-height:96dvh;background:#092f33;color:#fff;overflow:hidden}
+dialog::backdrop{background:#001617e8}
+dialog button{display:block;margin-left:auto;min-height:48px;padding:10px 20px}
+video{display:block;width:min(93vw,59vh);max-height:78svh}
+@media(max-width:760px){
+body{display:block}
+main{display:block;width:100%;max-width:540px;margin:0 auto;border-radius:0}
+header{border-right:0;border-bottom:1px dashed #cdbf9f}
+.sign{margin:0 0 20px}
+section{padding:26px clamp(18px,5vw,28px) calc(34px + env(safe-area-inset-bottom))}
+dialog{width:100%;max-width:100vw;max-height:100dvh;border-radius:0}
+video{width:100%;max-height:calc(100dvh - 64px)}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Merry Christmas, Brian.</h1>
+<img src="cover.jpg" width="1200" height="1080" alt="BD1, a small blue pixel droid, on a square screen tied with a red bow. Someone says “Hey BD1” and he answers “Yeah?”">
+<a class="play" id="film" href="film.mp4">Watch the film · 22 sec</a>
+<p class="sign">From Josh</p>
+</header>
+<section>
+<h2>Try “Hey BD1”</h2>
+<p>You can play all sixteen activities here before you plug anything in. Once he’s set up, wait for the “Yeah?” and ask him to start The Council.</p>
+<a class="row" href="play/"><span>Try the sixteen activities</span><small>In your browser</small></a>
+<a class="row" href="BD1-Field-Guide.pdf"><span>Read the field guide</span><small>14 pages, PDF</small></a>
+<a class="row" href="BD1-Christmas.pdf"><span>Open the Christmas card</span><small>PDF</small></a>
+<a class="row" href="BD1-Builder.zip" download><span>Get the source</span><small>ZIP, 2.5 MB</small></a>
+<h3>Setting him up</h3>
+<p>You’ll need a Mac, a USB cable, your Muse app and a free Cloudflare account. Unzip the kit and open <span style="white-space:nowrap">START-HERE.md</span> for the full list and the one command to run.</p>
+<a class="get" href="BD1-Christmas-Kit.zip" download>Download everything · 6.7 MB</a>
+</section>
+</main>
+<dialog id="box" aria-label="The film"><button type="button">Close</button><video controls playsinline preload="none" poster="poster.jpg" src="film.mp4"></video></dialog>
+<script>
+const box=document.getElementById('box'),v=box.querySelector('video');
+if(box.showModal)document.getElementById('film').onclick=e=>{e.preventDefault();box.showModal();v.play().catch(()=>{})};
+box.querySelector('button').onclick=()=>box.close();
+box.onclick=e=>{if(e.target===box)box.close()};
+box.onclose=()=>v.pause();
+</script>
+</body>
+</html>
